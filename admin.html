@@ -2193,20 +2193,21 @@ function gpIniciarSuscripcion(){
       overlay.classList.remove('activo');
       const dias = Math.max(1, Math.ceil((pagadoHasta - ahora)/GP_DIA_MS));
       const porVencer = dias <= GP_DIAS_GRACIA1;
+      const venceHoy = new Date(ahora).toDateString() === new Date(pagadoHasta).toDateString();
       gpActualizarUI({
         nivel: porVencer ? 'soon' : 'ok',
         chip: porVencer
-          ? `⏳ Vence en <span class="gp-chip-days">${dias}d</span>`
+          ? (venceHoy ? `⏳ Vence <span class="gp-chip-days">hoy</span>` : `⏳ Vence en <span class="gp-chip-days">${dias}d</span>`)
           : `🌿 Activa · <span class="gp-chip-days">${dias}d</span> restantes`,
         bannerBg: porVencer ? 'linear-gradient(135deg,rgba(255,204,0,0.1),rgba(255,204,0,0.03))' : 'linear-gradient(135deg,rgba(51,209,122,0.1),rgba(51,209,122,0.03))',
         bannerBorder: porVencer ? 'rgba(255,204,0,0.4)' : 'rgba(51,209,122,0.3)',
         bannerColor: porVencer ? '#FFD166' : '#cdeedb',
         banner: porVencer
-          ? `⏳ Tu suscripción vence en <b>${gpDias(dias)}</b> (el ${gpFormatoFecha(pagadoHasta)}). Puedes renovar cuando quieras.`
+          ? (venceHoy ? `⏳ Tu suscripción <b>vence hoy</b> (${gpFormatoFecha(pagadoHasta)}) a las 23:59. Puedes renovar cuando quieras.` : `⏳ Tu suscripción vence en <b>${gpDias(dias)}</b> (el ${gpFormatoFecha(pagadoHasta)}). Puedes renovar cuando quieras.`)
           : `✅ Suscripción activa hasta <b>${gpFormatoFecha(pagadoHasta)}</b> · quedan ${gpDias(dias)}.`,
         heroClase: porVencer ? 'warn' : 'ok',
         heroIcono: porVencer ? '⏳' : '✅',
-        heroTitulo: porVencer ? `Vence en ${gpDias(dias)}` : 'Suscripción activa',
+        heroTitulo: porVencer ? (venceHoy ? 'Vence hoy' : `Vence en ${gpDias(dias)}`) : 'Suscripción activa',
         heroSub: `Válida hasta el <b>${gpFormatoFecha(pagadoHasta)}</b>`,
         cerrable: true
       });
